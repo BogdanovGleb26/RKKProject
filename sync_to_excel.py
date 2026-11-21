@@ -134,6 +134,25 @@ def _load_db_data(source: str = "postgres") -> dict[str, pd.DataFrame]:
     return result
 
 
+def _remove_chartsheets(wb) -> list[str]:
+    """Удаляет все Chartsheet из workbook.
+    
+    openpyxl не умеет корректно сохранять Chartsheet — при save()
+    превращает графики на листах в Chartsheet, что ломает файл
+    при повторном чтении (баг 'Chartsheet' object has no attribute 'defined_names').
+    
+    Возвращает список удалённых имён листов.
+    """
+    removed = []
+    for sheet_name in list(wb.sheetnames):
+        sheet = wb[sheet_name]
+        # Проверяем тип: Chartsheet или Worksheet
+        if sheet.__class__.__name__ == "Chartsheet":
+            del wb[sheet_name]
+            removed.append(sheet_name)
+    return removed
+
+
 def is_file_open(path: Path) -> bool:
     """Проверяет, открыт ли файл (например, в Excel)."""
     if not path.exists():
@@ -248,6 +267,12 @@ def get_sync_summary(source: str = "postgres") -> list[SheetSyncResult]:
     db_data = _load_db_data(source)
     # data_only=True — чтобы читать значения формул (например, QR = CONCATENATE)
     wb = load_workbook(path, data_only=True)
+
+    # Удаляем Chartsheet (openpyxl падает на них при чтении).
+    # Это безопасно: мы всё равно не работаем с графиками.
+    removed = _remove_chartsheets(wb)
+    if removed:
+        logger.warning("Удалены Chartsheet из preview: %s", removed)
 
     results: list[SheetSyncResult] = []
     for sheet_name, cfg in SHEET_CONFIG.items():
@@ -391,6 +416,13 @@ def sync_to_excel(source: str = "postgres") -> SyncResult:
 
     try:
         wb = load_workbook(output_path, data_only=True)
+
+        # Удаляем Chartsheet — openpyxl не умеет их сохранять.
+        # Графики в копии пропадут, но оригинал цел, а второй запуск не упадёт.
+        removed = _remove_chartsheets(wb)
+        if removed:
+            logger.warning("Удалены Chartsheet при синхронизации: %s", removed)
+
         sheets_result: list[SheetSyncResult] = []
 
         for sheet_name, cfg in SHEET_CONFIG.items():
