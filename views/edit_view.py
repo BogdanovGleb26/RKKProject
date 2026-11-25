@@ -9,6 +9,7 @@ import streamlit as st
 import config
 from db import get_sheet_df, fetch_df
 from views.crud_views import procurement_form, os_main_form, plastic_form, plastic_settings_form
+from utils import render_hint
 
 
 PAGE_SIZE = 50
@@ -183,6 +184,7 @@ def _render_item_card(row, idx: int, table_id: str):
 
 def render():
     st.title("✏️ Редактирование")
+    render_hint("ℹ️ Меняйте данные товаров. Поиск по коду/названию → карточка → редактировать.")
 
     if not config.DB_ENABLED:
         st.error("❌ PostgreSQL не сконфигурирован.")

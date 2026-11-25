@@ -20,6 +20,7 @@ from sync_to_excel import (
     SHEET_CONFIG,
 )
 
+from utils import render_hint
 
 SHEET_LABELS = {
     "Закупки": "Закупки",
@@ -159,9 +160,9 @@ def _render_sync_result(result) -> None:
 
 def render():
     st.title("🔄 Синхронизация в Excel")
-    st.caption(
-        "Перенос **из БД** в исходный Excel-файл изменений **только по двум полям**: "
-        "«Место хранения» и «Количество» (для Пластика — «Вес»)."
+    render_hint(
+        "ℹ️ Переносит из БД в Excel изменения **места хранения** и **количества**. "
+        "Остальные поля не трогает. Создаёт копию."
     )
 
     # --- Проверка источника ---

@@ -5,6 +5,7 @@ import plotly.express as px
 from data_loader import load_data
 import config
 from db import get_sheet_df
+from utils import render_hint
 
 
 # =============================================================================
@@ -443,6 +444,7 @@ def render_plastic_analytics(df: pd.DataFrame):
 # =============================================================================
 def render():
     st.title("📊 Отчеты")
+    render_hint("ℹ️ Сводка по складу: KPI, распределение по статусам и местам хранения. Только просмотр.")
 
     source = st.session_state.get("data_source", config.DEFAULT_DATA_SOURCE)
     source_label = "Локальный ПК" if source == "local" else ("Яндекс.Диск" if source == "yadisk" else "PostgreSQL")

@@ -414,3 +414,21 @@ def format_audit_info(row) -> str:
 
     # 4. Импорт
     return "📥 Импорт из Excel"
+
+
+def render_hint(text: str, font_size: int = 18) -> None:
+    """Подсказка под заголовком (крупнее, чем st.caption)."""
+    import streamlit as st
+    # Если версия Streamlit >= 1.35, используем st.html
+    if hasattr(st, "html"):
+        st.html(
+            f'<p style="font-size: {font_size}px; color: #6b7280; '
+            f'margin-top: 12px; margin-bottom: 10px; line-height: 1.4;">{text}</p>'
+        )
+    else:
+        # Фолбэк для старых версий
+        st.markdown(
+            f'<p style="font-size: {font_size}px !important; color: #6b7280 !important; '
+            f'margin-top: 12px; margin-bottom: 8px; line-height: 1.4;">{text}&nbsp;</p>',
+            unsafe_allow_html=True,
+        )

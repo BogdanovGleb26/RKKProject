@@ -5,7 +5,7 @@ from data_loader import load_data
 from utils import (
     highlight_text, create_badge,
     get_item_image_bytes, get_item_qr_bytes, item_has_photo,
-    format_audit_info
+    format_audit_info, render_hint
 )
 import config
 from db import get_sheet_df
@@ -17,6 +17,7 @@ PAGE_SIZE = 50
 
 def render():
     st.title("📦 Поиск по складу")
+    render_hint("ℹ️ Ищите по названию, коду, месту хранения. Откройте карточку — увидите фото, QR и остатки.")
 
     pending_query = st.session_state.pop("_pending_search_query", None)
     if pending_query is not None:

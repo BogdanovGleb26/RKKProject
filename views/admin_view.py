@@ -22,6 +22,8 @@ from auth import (
     get_user_by_id,
 )
 
+from utils import render_hint
+
 
 def _render_import_section():
     """Импорт из Excel → PostgreSQL."""
@@ -444,6 +446,7 @@ def _render_edit_role_form(user_id: int, current_user_id: int):
 
 def render():
     st.title("⚙️ Администрирование")
+    render_hint("ℹ️ Импорт данных из Excel и управление пользователями (создание, роли, пароли).")
 
     if not config.DB_ENABLED:
         st.error(

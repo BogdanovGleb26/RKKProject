@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageOps
 import streamlit as st
 
-from utils import extract_qr_code_from_url
+from utils import extract_qr_code_from_url, render_hint
 from qr_decoder import scan_qr_code
 from repositories.item_search import find_items_by_qr_code
 from views.item_card import render_item_card
@@ -106,6 +106,7 @@ def _render_scan_edit(action: dict) -> None:
 
 def render():
     st.title("📷 Сканер QR-кодов")
+    render_hint("ℹ️ Наведите камеру на QR-код товара — откроется его карточка. Работает с наклейками Google Forms.")
 
     # --- 1. Активное редактирование из сканера ---
     scan_edit = st.session_state.get("scan_edit_action")

@@ -19,6 +19,8 @@ from repositories.excel_exporter import (
     SERVICE_COLUMNS,
 )
 
+from utils import render_hint
+
 
 # =============================================================================
 # Служебные (не экспортируются)
@@ -66,10 +68,7 @@ def _get_deleted_count(source: str) -> dict:
 
 def render():
     st.title("📤 Экспорт в Excel")
-    st.caption(
-        "Скачать текущие данные в формате Excel (.xlsx) с 4 листами — "
-        "как в исходном файле реестра."
-    )
+    render_hint("ℹ️ Скачайте текущие данные в Excel (4 листа). Полезно для бэкапа или сверки.")
 
     # --- Источник ---
     source = st.session_state.get("data_source", config.DEFAULT_DATA_SOURCE)
