@@ -261,7 +261,7 @@ if st.sidebar.button("🚪 Выйти", use_container_width=True, key="logout_bt
     st.session_state.pop("edit_sheet", None)
     st.rerun()
 
-st.sidebar.caption("© 2026 Инвентаризация v3.0.0")
+st.sidebar.caption("© 2026 Инвентаризация v3.2.0")
 
 # --- Маршрутизация с защитой по роли ---
 if app_mode == "Поиск":
