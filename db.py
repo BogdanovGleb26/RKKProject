@@ -311,6 +311,7 @@ def _get_sheet_from_db(sheet_name: str) -> tuple[pd.DataFrame, str]:
             .astype(str)
             .agg(" ".join, axis=1)
             .str.lower()
+            .str.replace("ё", "е", regex=False)  # ← Игнорируем ё/е
         )
     else:
         df["_search_corpus"] = ""

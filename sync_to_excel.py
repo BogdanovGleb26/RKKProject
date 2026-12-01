@@ -36,6 +36,7 @@ SHEET_CONFIG = {
         "field_map": {
             "Место хранения": "Место хранения",
             "Кол-во": "Кол-во",
+            "Остаток": "Остаток",  # ← Добавили Остаток
         },
     },
     "ОС Главная": {
@@ -45,6 +46,7 @@ SHEET_CONFIG = {
         "field_map": {
             "Место хранения": "Место хранения",
             "Кол-во": "Кол-во",
+            "Остаток": "Остаток",  # ← Добавили Остаток
         },
     },
     "Пластик": {
@@ -374,7 +376,14 @@ def _sync_sheet(ws, cfg: dict, db_df: pd.DataFrame) -> SheetSyncResult:
                 elif isinstance(new_value, str) and not new_value.strip():
                     new_value = None
 
-                ws.cell(row=row_idx, column=col_idx).value = new_value
+                # Получаем объект ячейки ОДИН раз
+                cell = ws.cell(row=row_idx, column=col_idx)
+                cell.value = new_value
+
+                # Принудительно ставим числовой формат для числовых полей,
+                # чтобы Excel не воспринимал их как текст
+                if excel_col in ("Кол-во", "Вес", "Остаток") and new_value is not None:
+                    cell.number_format = "0"  # или "0.00", если нужны дробные
 
             result.matched += 1
         except Exception as e:

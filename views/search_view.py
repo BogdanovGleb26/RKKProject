@@ -146,7 +146,7 @@ def render():
             disabled=not st.session_state.search_input_field,
         )
 
-    search_query = raw_input.strip().lower()
+    search_query = raw_input.strip().lower().replace("ё", "е")
 
     if not search_query:
         st.info(f"👋 Раздел **«{selected_sheet}»**. Введите название детали, код или локацию, чтобы начать поиск.")

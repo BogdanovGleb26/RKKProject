@@ -60,7 +60,11 @@ def _parse_and_prepare_df(
 
   if available_search_cols:
     df["_search_corpus"] = (
-        df[available_search_cols].astype(str).agg(" ".join, axis=1).str.lower()
+        df[available_search_cols]
+        .astype(str)
+        .agg(" ".join, axis=1)
+        .str.lower()
+        .str.replace("ё", "е", regex=False)  # ← Игнорируем ё/е
     )
   else:
     df["_search_corpus"] = ""
